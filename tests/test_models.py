@@ -63,5 +63,26 @@ def test_criar_participante_tipo_invalido():
 
 def test_inscricao_valor_polimorfico():
     evento = Evento(1, "Congresso", "2026-12-10", 50)
-    assert Inscricao(1, Estudante(1, "Ana", "a@x.com", "123"), evento).valor() == 80.0
-    assert Inscricao(2, Palestrante(2, "Caio", "c@x.com"), evento).valor() == 0.0
+    estudante = Estudante(1, "Ana", "a@x.com", "123")
+    palestrante = Palestrante(2, "Caio", "c@x.com")
+
+    inscricao_estudante = Inscricao(1, estudante, evento)
+    inscricao_palestrante = Inscricao(2, palestrante, evento)
+
+    assert inscricao_estudante.valor() == 80.0
+    assert inscricao_palestrante.valor() == 0.0
+    assert inscricao_estudante.participante is estudante
+    assert inscricao_estudante.evento is evento
+    assert inscricao_estudante.to_dict() == {
+        "id": 1,
+        "participante_id": 1,
+        "evento_id": 1,
+        "valor": 80.0,
+    }
+
+
+def test_evento_exige_nome_e_data_nao_vazios():
+    with pytest.raises(DadoInvalidoError):
+        Evento(1, "   ", "2026-12-10", 10)
+    with pytest.raises(DadoInvalidoError):
+        Evento(1, "Congresso", "", 10)

@@ -20,7 +20,7 @@ class Participante(ABC):
     @nome.setter
     def nome(self, valor:str) -> None:
         if not isinstance(valor, str) or not valor.strip():
-            raise DadoInvalidoError('O nome não pode ser vázio.')
+            raise DadoInvalidoError('O nome não pode ser vazio.')
         self._nome = valor.strip()
     
     @property
@@ -61,7 +61,7 @@ class Estudante(Participante):
     @ra.setter
     def ra(self, valor: str) -> None:
         if valor is None or not isinstance(valor, str) or valor.strip() == "":
-            raise DadoInvalidoError('RA do Estudante não pode ser vázio.')
+            raise DadoInvalidoError('RA do Estudante não pode ser vazio.')
         self._ra = valor.strip()
             
     def valor_inscricao(self) -> float:
@@ -76,6 +76,9 @@ class Estudante(Participante):
 class Profissional(Participante):
     TIPO = 'profissional'
     VALOR_INSCRICAO = 200.0
+
+    def __init__(self, id: int | None, nome: str, email: str):
+        super().__init__(id, nome, email)
     
     def valor_inscricao(self) -> float:
         return self.VALOR_INSCRICAO
@@ -83,6 +86,9 @@ class Profissional(Participante):
 class Palestrante(Participante):
     TIPO = 'palestrante'
     VALOR_INSCRICAO = 0.0
+
+    def __init__(self, id: int | None, nome: str, email: str):
+        super().__init__(id, nome, email)
     
     def valor_inscricao(self) -> float:
         return self.VALOR_INSCRICAO

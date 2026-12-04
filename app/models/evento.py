@@ -18,7 +18,7 @@ class Evento:
     @nome.setter
     def nome(self, valor: str) -> None:
         if not isinstance(valor, str) or not valor.strip():
-            raise DadoInvalidoError('O nome do evento não pode ser vázio.')
+            raise DadoInvalidoError('O nome do evento não pode ser vazio.')
         self._nome = valor.strip()
     
     @property
@@ -28,7 +28,7 @@ class Evento:
     @data.setter
     def data(self, valor: str) -> None:
         if not isinstance(valor, str) or not valor.strip():
-            raise DadoInvalidoError('A data do evento não pode ser vázia.')
+            raise DadoInvalidoError('A data do evento não pode ser vazia.')
         self._data = valor.strip()
     
     @property
